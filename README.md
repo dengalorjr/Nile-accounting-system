@@ -32,6 +32,7 @@ can use it from any phone or computer with the same live data.
 | `migration-v3.sql` | **Existing installs:** run once after `migration-v2.sql` (month-based tracking for monthly courses) |
 | `migration-v4.sql` | **Existing installs:** run once after v3 (trainer daily wages + Books module) |
 | `migration-v5.sql` | **Existing installs:** run once after v4 (book buyers who are not registered trainees) |
+| `migration-v6.sql` | **Existing installs:** run once after v5 (Exams module for the nursing diploma + audit-log index) |
 
 ---
 

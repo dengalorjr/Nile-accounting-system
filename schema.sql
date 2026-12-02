@@ -281,3 +281,57 @@ do $$ begin
       ("studentId" is not null or length(trim(coalesce("buyerName",''))) > 0);
   end if;
 end $$;
+
+-- ===== v6: Exams module =====
+create table if not exists exam_subjects (
+  id text primary key,
+  "courseId" text not null references courses(id),
+  name text not null,
+  "maxScore" numeric not null default 100,
+  sort integer not null default 0,
+  deleted boolean not null default false
+);
+
+create table if not exists exam_students (
+  id text primary key,
+  "courseId" text not null references courses(id),
+  "studentId" text not null references students(id),
+  "createdAt" timestamptz default now(),
+  deleted boolean not null default false
+);
+
+create table if not exists exam_grades (
+  id text primary key,
+  "courseId" text not null references courses(id),
+  "studentId" text not null references students(id),
+  "subjectId" text not null references exam_subjects(id),
+  score numeric,
+  "updatedAt" timestamptz default now()
+);
+
+do $$ begin
+  if not exists (select 1 from pg_constraint where conname = 'exam_subjects_max_positive') then
+    alter table exam_subjects add constraint exam_subjects_max_positive check ("maxScore" > 0);
+  end if;
+  if not exists (select 1 from pg_constraint where conname = 'exam_grades_score_nonneg') then
+    alter table exam_grades add constraint exam_grades_score_nonneg check (score is null or score >= 0);
+  end if;
+end $$;
+
+create index if not exists idx_exam_subjects_course on exam_subjects("courseId");
+create index if not exists idx_exam_students_course on exam_students("courseId");
+create index if not exists idx_exam_grades_student  on exam_grades("studentId");
+create index if not exists idx_exam_grades_subject  on exam_grades("subjectId");
+create index if not exists idx_audit_logs_at        on audit_logs(at);
+
+alter table exam_subjects enable row level security;
+alter table exam_students enable row level security;
+alter table exam_grades   enable row level security;
+
+do $$ declare t text; begin
+  foreach t in array array['exam_subjects','exam_students','exam_grades'] loop
+    if not exists (select 1 from pg_policies where tablename = t and policyname = 'anon full access') then
+      execute format('create policy "anon full access" on %I for all using (true) with check (true)', t);
+    end if;
+  end loop;
+end $$;
