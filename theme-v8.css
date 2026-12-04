@@ -1,0 +1,90 @@
+/* =====================================================================
+   Update #8 — top navigation bar, readability, course filters/status
+   Loaded after theme.css (overrides it). RTL-first, same palette.
+   ===================================================================== */
+body{font-size:16px;line-height:1.6}
+.modal{z-index:100}
+
+/* ---------- Top navigation bar (replaces the sidebar) ---------- */
+.shell{min-height:100vh;display:flex;flex-direction:column}
+.topbar{position:sticky;top:0;z-index:40;color:#fff;background:linear-gradient(180deg,#0b3a73,#09305f);box-shadow:0 6px 22px #0a31662e}
+.tb-row{display:flex;align-items:center;gap:16px;padding:10px 28px}
+.tb-brand{display:flex;align-items:center;gap:12px;margin-inline-end:auto}
+.tb-logo{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:#fff;flex:none}
+.tb-logo .brand-logo{width:38px;margin:0}
+.tb-name{display:grid;line-height:1.25}
+.tb-name b{font-size:18px}
+.tb-name small{font-size:12.5px;color:#bcd6f5}
+.tb-user{display:flex;align-items:center;gap:10px}
+.tb-chip{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:12px;background:#ffffff1c;font-size:14.5px}
+.tb-logout,.tb-burger{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:9px 16px;border:0;border-radius:11px;background:#e8f2ff;color:var(--navy);font:inherit;font-size:15px;font-weight:700;cursor:pointer;transition:.18s}
+.tb-logout:hover,.tb-burger:hover{background:#fff}
+.tb-burger{display:none}
+.tb-nav{display:flex;flex-wrap:wrap;gap:4px;padding:8px 20px 12px;border-top:1px solid #ffffff22;background:#08305f66}
+.tb-link{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:10px 12px;border:0;border-radius:12px;background:transparent;color:#d9e8fb;font:inherit;font-size:15px;white-space:nowrap;cursor:pointer;transition:.18s}
+.tb-link:hover{background:#ffffff1f;color:#fff}
+.tb-link.active{background:linear-gradient(135deg,#0aa0f0,#0a73cf);color:#fff;font-weight:700;box-shadow:0 8px 18px #0a84d655,inset 0 -3px 0 #f49a32}
+.tb-link:focus-visible,.tb-logout:focus-visible,.tb-burger:focus-visible{outline:3px solid #ffd08a;outline-offset:2px}
+
+/* full-width content */
+.main{flex:1;width:100%;max-width:none;margin:0;padding:26px 32px 44px}
+.top-title h1{font-size:28px}
+
+@media(max-width:960px){
+  .tb-row{padding:10px 14px}
+  .tb-burger{display:inline-flex}
+  .tb-chip span,.tb-logout span{display:none}
+  .tb-chip{padding:11px}
+  .tb-logout{padding:9px 12px}
+  .tb-nav{display:none;padding:10px 14px 14px;max-height:calc(100vh - 70px);overflow-y:auto}
+  .tb-nav.open{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tb-link{white-space:normal;justify-content:flex-start;text-align:right}
+  .main{padding:18px 14px 32px}
+}
+@media(max-width:480px){.tb-nav.open{grid-template-columns:1fr}.tb-name small{display:none}.top-title h1{font-size:21px}}
+
+/* ---------- Readability ---------- */
+.field{font-size:15px}
+.field input,.field select,.field textarea{min-height:46px;padding:12px 14px;font-size:16px}
+.field textarea{min-height:90px}
+.btn{min-height:44px;padding:11px 20px;font-size:15.5px}
+td .btn{min-height:38px;padding:8px 14px;font-size:14.5px}
+table{font-size:16px}
+th{padding:14px 12px;font-size:15.5px}
+td{padding:14px 12px;font-size:15.5px;line-height:1.6}
+table.fit{font-size:15px}
+table.fit th,table.fit td{padding:12px 8px}
+.modal-box.wide table{font-size:14.5px}
+.badge{padding:5px 12px;font-size:13.5px}
+.chip,.tag{font-size:13px}
+.card>span:not(.ic){font-size:15.5px}
+.card b{font-size:30px}
+h3{font-size:19px}
+.panel>h3:first-child{font-size:18px}
+.state,.notice{padding:12px 14px;font-size:15px}
+.modal-box>.top h2{font-size:20px}
+.panel{padding:22px}
+.panel>h3:first-child{margin:-22px -22px 18px}
+
+/* ---------- Filters ---------- */
+.filter-bar{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;align-items:end;margin:6px 0 18px;padding:16px;background:#f5f9ff;border:1px solid var(--line);border-radius:16px}
+.filter-bar .field{margin:0}
+.filter-bar.mini{grid-template-columns:minmax(220px,340px)}
+.result-count{margin:0 0 10px;font-size:14.5px}
+
+/* ---------- Status indicators (consistent colours) ---------- */
+.pill{display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:99px;font-size:13.5px;font-weight:700;white-space:nowrap}
+.pill::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.pill.p-active{background:#d6f4e5;color:#0f7a4a}
+.pill.p-inactive{background:#e8ecf1;color:#56667a}
+.pill.p-ongoing{background:#dcebff;color:#1d4f9a}
+.pill.p-done{background:#fdebd0;color:#9a5a00}
+.sub{display:block;margin-top:4px;color:var(--muted);font-size:13px}
+.row-actions{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.ok-btn{background:linear-gradient(135deg,#17b585,#0f8f68);box-shadow:0 6px 14px #0f8f6833}
+.warn-btn{background:#fff0d6;color:#8a4b00;box-shadow:none}
+.warn-btn:hover{background:#ffe6bd;filter:none}
+.state.warn ul{margin:8px 0 0;padding-inline-start:22px}
+
+@media(max-width:720px){.main{padding:16px 14px 30px}.filter-bar{grid-template-columns:1fr}.panel{padding:16px}.panel>h3:first-child{margin:-16px -16px 14px}}
+@media print{.topbar{display:none!important}}
